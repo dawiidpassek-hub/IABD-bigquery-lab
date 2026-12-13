@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: raw_mongo
+    database: iabd-pasek-goral
+    schema: raw_mongo
+    tables:
+      - name: raw_pracownicy
