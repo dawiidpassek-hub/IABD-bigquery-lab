@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: trf_pracownicy
+    columns:
+      - name: pracownik_id
+        tests:
+          - unique
+          - not_null
+
+  - name: trf_skills
+    columns:
+      - name: pracownik_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('trf_pracownicy')
+              field: pracownik_id
+
+      - name: umiejetnosc
+        tests:
+          - not_null
+
+  - name: trf_transakcje
+    columns:
+      - name: transakcja_id
+        tests:
+          - unique
+          - not_null
+
+      - name: pracownik_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('trf_pracownicy')
+              field: pracownik_id
